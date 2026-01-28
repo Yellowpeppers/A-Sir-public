@@ -49,39 +49,7 @@
             font-size: 14px;
         }
 
-        .tabs {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 30px;
-        }
-
-        .tab {
-            padding: 12px 24px;
-            border: none;
-            background: #f0f0f0;
-            color: #666;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: all 0.3s ease;
-        }
-
-        .tab:hover {
-            background: #e0e0e0;
-        }
-
-        .tab.active {
-            background: #f5c35b;
-            color: #1a1a2e;
-            font-weight: bold;
-        }
-
         .content {
-            display: none;
-        }
-
-        .content.active {
             display: block;
         }
 
@@ -180,12 +148,7 @@
             <div class="subtitle">剧场式任务管理系统</div>
         </div>
 
-        <div class="tabs">
-            <button class="tab active" onclick="showTab('privacy')">隐私政策</button>
-            <button class="tab" onclick="showTab('terms')">使用条款</button>
-        </div>
-
-        <div id="privacy" class="content active">
+        <div id="privacy" class="content">
             <h1>隐私政策</h1>
             <p><strong>最后更新日期：2026年1月28日</strong></p>
 
@@ -227,26 +190,14 @@
             <h2>5. 联系我们</h2>
             <p>如有任何隐私相关问题，请联系：<br>
             电子邮件：Charlotteandhisdog@gmail.com</p>
-        </div>
-
-        <div id="terms" class="content">
-            <h1>使用条款</h1>
-            <p><strong>最后更新日期：2026年1月28日</strong></p>
-
-            <p>本应用通过 Apple App Store 分发。</p>
-
-            <p>本应用的使用条款采用 Apple 官方提供的 <strong>Apple 标准 EULA（Standard End User License Agreement）</strong>：</p>
-            <ul>
-                <li>
-                    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">
-                        https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-                    </a>
-                </li>
-            </ul>
-
-            <h2>联系我们</h2>
-            <p>如有任何问题，请联系：<br>
-            电子邮件：Charlotteandhisdog@gmail.com</p>
+            
+            <h2>使用条款（Apple 标准 EULA）</h2>
+            <p>本应用通过 Apple App Store 分发，适用的使用条款为 Apple 官方提供的 <strong>Apple 标准 EULA（Standard End User License Agreement）</strong>：</p>
+            <p>
+                <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">
+                    https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+                </a>
+            </p>
         </div>
 
         <div class="footer">
@@ -254,24 +205,5 @@
         </div>
     </div>
 
-    <script>
-        function showTab(tabName) {
-            // Hide all content
-            document.querySelectorAll('.content').forEach(content => {
-                content.classList.remove('active');
-            });
-
-            // Remove active class from all tabs
-            document.querySelectorAll('.tab').forEach(tab => {
-                tab.classList.remove('active');
-            });
-
-            // Show selected content
-            document.getElementById(tabName).classList.add('active');
-
-            // Add active class to clicked tab
-            event.target.classList.add('active');
-        }
-    </script>
 </body>
 </html>
